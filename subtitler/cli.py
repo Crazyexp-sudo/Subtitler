@@ -1,8 +1,12 @@
 import argparse
 from pathlib import Path
+from rich.console import Console
+from rich.panel import Panel
 from subtitler.exporters import save_outputs
 from subtitler.separator import isolate_vocals
 from subtitler.transcriber import transcribe_audio
+
+console = Console()
 
 
 def main():
@@ -45,8 +49,15 @@ def main():
     input_path = Path(args.input)
 
     if not input_path.exists():
-        print(f"Error: File '{input_path}' not found.")
+        console.print(f"[bold red]Error:[/bold red] File '{input_path}' not found.")
         return
+
+    console.print(
+        Panel.fit(
+            f"[bold cyan]Subtitler[/bold cyan] | Processing [bold]{input_path.name}[/bold]",
+            border_style="cyan",
+        )
+    )
 
     target_audio = input_path
     if args.music:
@@ -57,7 +68,11 @@ def main():
     )
     output_base = input_path.with_suffix("")
     save_outputs(segments, output_base, args.formats)
-    print(f"Done! Generated: {', '.join(args.formats)}")
+
+    saved_files = ", ".join(f"{output_base.name}.{ext}" for ext in args.formats)
+    console.print(
+        f"\n[bold green]✔ Done![/bold green] Saved: [bold]{saved_files}[/bold]"
+    )
 
 
 if __name__ == "__main__":

@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "subtitler"
+version = "0.1.0"
+description = "Offline CLI tool to generate subtitles (.srt) and synced lyrics (.lrc, .txt)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "faster-whisper",
+    "demucs",
+]
+
+[project.scripts]
+subtitler = "subtitler.cli:main"
