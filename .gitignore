@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+*.mp3
+*.wav
+*.mp4
+*.srt
+*.lrc
+temp_stems/
