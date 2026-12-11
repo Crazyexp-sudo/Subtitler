@@ -44,6 +44,17 @@ def main():
         choices=["cpu", "cuda"],
         help="Compute device (default: cpu)",
     )
+    parser.add_argument(
+        "--translate",
+        action="store_true",
+        help="Translate spoken/sung audio directly into English",
+    )
+    parser.add_argument(
+        "-l",
+        "--language",
+        default=None,
+        help="Source language code (e.g., 'ja' for Japanese, 'en' for English)",
+    )
 
     args = parser.parse_args()
     input_path = Path(args.input)
@@ -63,9 +74,15 @@ def main():
     if args.music:
         target_audio = isolate_vocals(str(input_path))
 
+    task_mode = "translate" if args.translate else "transcribe"
     segments = transcribe_audio(
-        target_audio, model_size=args.model, device=args.device
+        target_audio,
+        model_size=args.model,
+        device=args.device,
+        task=task_mode,
+        language=args.language,
     )
+
     output_base = input_path.with_suffix("")
     save_outputs(segments, output_base, args.formats)
 
